@@ -83,7 +83,7 @@ func DefaultQUICConfig() *quic.Config {
 		HandshakeIdleTimeout:           10 * time.Second,
 		MaxIdleTimeout:                 45 * time.Second,
 		KeepAlivePeriod:                15 * time.Second,
-		InitialPacketSize:              1280,
+		InitialPacketSize:              1350,
 		DisablePathMTUDiscovery:        false,
 		MaxIncomingStreams:             1024,
 		InitialStreamReceiveWindow:     streamWin,
@@ -98,7 +98,7 @@ func ApplyCongestion(qconn *quic.Conn, mbps uint32) {
 	if qconn == nil {
 		return
 	}
-	const initMSS = congestion.ByteCount(1280)
+	const initMSS = congestion.ByteCount(1350)
 	if mbps > 0 && !LowMemory() {
 		bps := uint64(mbps) * 125_000
 		if bps < 65536 {
